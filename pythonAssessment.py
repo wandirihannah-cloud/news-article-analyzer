@@ -1,18 +1,16 @@
+
 import re
 
+
 def count_specific_word(text, search_word):
-    words = re.findall(r"\b\w+\b", text.lower())
-    count = 0
+    if not search_word:
+        return 0
 
-    for word in words:
-        if word == search_word.lower():
-            count += 1
-
-    return count
+    return text.lower().count(search_word.lower())
 
 
 def identify_most_common_word(text):
-    words = re.findall(r"\b\w+\b", text.lower())
+    words = re.findall(r"\b[a-zA-Z0-9']+\b", text.lower())
 
     if not words:
         return None
@@ -25,12 +23,11 @@ def identify_most_common_word(text):
         else:
             word_counts[word] = 1
 
-    most_common = max(word_counts, key=word_counts.get)
-    return most_common
+    return max(word_counts, key=word_counts.get)
 
 
 def calculate_average_word_length(text):
-    words = re.findall(r"\b\w+\b", text)
+    words = re.findall(r"\b[a-zA-Z0-9']+\b", text)
 
     if not words:
         return 0.0
@@ -40,20 +37,28 @@ def calculate_average_word_length(text):
     for word in words:
         total_length += len(word)
 
-    return float(total_length / len(words))
+    return total_length / len(words)
 
 
 def count_paragraphs(text):
-    paragraphs = [p for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
-    return len(paragraphs)
+    if not text.strip():
+        return 0
+
+    paragraphs = re.split(r"\n\s*\n", text.strip())
+
+    return len([paragraph for paragraph in paragraphs if paragraph.strip()])
 
 
 def count_sentences(text):
+    if not text.strip():
+        return 0
+
     sentences = re.findall(r"[.!?]+(?=\s|$)", text.strip())
+
     return len(sentences)
 
 
-# Enter the news article below
+# Main program
 article = """
 ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
 
@@ -95,7 +100,6 @@ The Apple Pie Master from ACME Inc. represents a significant advancement in the 
 
 """
 
-# Count a specific word
 search_word = input("Enter a word to search for: ")
 
 while not search_word.strip():
@@ -104,18 +108,8 @@ while not search_word.strip():
 
 print("\nNEWS ARTICLE ANALYSIS")
 print("---------------------")
-
-print("Specific word count:",
-      count_specific_word(article, search_word))
-
-print("Most common word:",
-      identify_most_common_word(article))
-
-print("Average word length:",
-      calculate_average_word_length(article))
-
-print("Number of paragraphs:",
-      count_paragraphs(article))
-
-print("Number of sentences:",
-      count_sentences(article))
+print("Specific word count:", count_specific_word(article, search_word))
+print("Most common word:", identify_most_common_word(article))
+print("Average word length:", calculate_average_word_length(article))
+print("Number of paragraphs:", count_paragraphs(article))
+print("Number of sentences:", count_sentences(article))
