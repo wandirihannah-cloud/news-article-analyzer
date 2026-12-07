@@ -6,11 +6,12 @@ def count_specific_word(text, search_word):
     if not search_word:
         return 0
 
-    return text.lower().count(search_word.lower())
+    words = re.findall(r"\b\w+\b", text.lower())
+    return words.count(search_word.lower())
 
 
 def identify_most_common_word(text):
-    words = re.findall(r"\b[a-zA-Z0-9']+\b", text.lower())
+    words = re.findall(r"\b\w+\b", text.lower())
 
     if not words:
         return None
@@ -27,7 +28,7 @@ def identify_most_common_word(text):
 
 
 def calculate_average_word_length(text):
-    words = re.findall(r"\b[a-zA-Z0-9']+\b", text)
+    words = re.findall(r"\b\w+\b", text)
 
     if not words:
         return 0.0
@@ -46,7 +47,7 @@ def count_paragraphs(text):
 
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
-    return len([paragraph for paragraph in paragraphs if paragraph.strip()])
+    return len([p for p in paragraphs if p.strip()])
 
 
 def count_sentences(text):
@@ -58,9 +59,10 @@ def count_sentences(text):
     return len(sentences)
 
 
-# Main program
-article = """
-ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
+if __name__ == "__main__":
+
+    article = """
+    ACME Inc. Unveils Revolutionary Apple Pie Machine, Transforming Baking with Automation
 
 ACME Inc., a leading innovator in culinary technology, has launched a groundbreaking new device that promises to revolutionize the way apple pies are made. Dubbed the “Apple Pie Master,” this machine combines cutting-edge technology with traditional baking techniques to automate the entire pie-making process, ensuring perfect pies every time.
 
@@ -98,18 +100,28 @@ Looking ahead, ACME Inc. plans to expand its range of automated baking machines.
 
 The Apple Pie Master from ACME Inc. represents a significant advancement in the field of culinary technology. By automating the process of baking apple pies, this machine not only makes baking more accessible but also sets a new standard for the integration of technology in traditional cooking practices. As more consumers and businesses adopt this technology, it could well redefine our cooking experiences and expectations.
 
-"""
+    """
 
-search_word = input("Enter a word to search for: ")
-
-while not search_word.strip():
-    print("Please enter a valid word.")
     search_word = input("Enter a word to search for: ")
 
-print("\nNEWS ARTICLE ANALYSIS")
-print("---------------------")
-print("Specific word count:", count_specific_word(article, search_word))
-print("Most common word:", identify_most_common_word(article))
-print("Average word length:", calculate_average_word_length(article))
-print("Number of paragraphs:", count_paragraphs(article))
-print("Number of sentences:", count_sentences(article))
+    while not search_word.strip():
+        print("Please enter a valid word.")
+        search_word = input("Enter a word to search for: ")
+
+    print("\nNEWS ARTICLE ANALYSIS")
+    print("---------------------")
+
+    print("Specific word count:",
+          count_specific_word(article, search_word))
+
+    print("Most common word:",
+          identify_most_common_word(article))
+
+    print("Average word length:",
+          calculate_average_word_length(article))
+
+    print("Number of paragraphs:",
+          count_paragraphs(article))
+
+    print("Number of sentences:",
+          count_sentences(article))
